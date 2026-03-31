@@ -1,0 +1,9 @@
+$purple: #5a2ea6;
+$purple-dark: #3d1f73;
+$accent: linear-gradient(135deg, #7c1bd6 0%, #c21ca6 60%);
+$muted: #94a3b8;
+
+* { box-sizing: border-box; }
+html, body, :host { height: 100%; }
+
+/* Global variables and base styles are kept here. Specific page styles were moved to component-scoped SCSS files under `src/app/pages/...` */

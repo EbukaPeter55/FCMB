@@ -1,0 +1,19 @@
+$purple: #5a2ea6;
+$purple-dark: #3d1f73;
+$accent: linear-gradient(135deg, #7c1bd6 0%, #c21ca6 60%);
+$muted: #94a3b8;
+
+.sidebar {
+  background: #fff;
+  border-right: 1px solid #f1f5f9;
+  padding: 24px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.sidebar .brand { display:flex; align-items:center; gap:8px; font-weight:600 }
+.sidebar .brand img { width:36px; height:36px }
+.nav { display:flex; flex-direction:column; gap:8px }
+.nav-item { display:flex; gap:10px; align-items:center; padding:10px; color:#475569; border-radius:8px }
+.nav-item.active { background: linear-gradient(90deg, rgba(124,58,237,0.06), rgba(196,33,166,0.03)); border-left:4px solid #7c1bd6 }
+.signout { margin-top:auto; color:#ef4444 }

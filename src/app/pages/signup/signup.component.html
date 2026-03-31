@@ -1,0 +1,60 @@
+<div class="page">
+  <div class="panel-left">
+    <div class="art" aria-hidden="true"></div>
+  </div>
+
+  <div class="panel-right">
+    <div class="card" role="main">
+        <div *ngIf="successMessage" class="success-banner" role="status" aria-live="polite">
+          {{ successMessage }}
+        </div>
+      <div class="logo">
+        <img src="assets/brand-logo.png" alt="FCMB brand logo" />
+      </div>
+
+      <div class="toggle" role="tablist" aria-label="account type">
+        <button class="active" role="tab" aria-selected="true">Personal</button>
+        <button role="tab" aria-selected="false">Business</button>
+      </div>
+
+      <form class="fields" #f="ngForm" (ngSubmit)="onSubmit(f)">
+        <div class="field">
+          <input name="name" class="input" placeholder="Full Name" aria-label="Full Name" [(ngModel)]="name" required />
+        </div>
+        <div class="field">
+          <select name="job" class="select" aria-label="Job" [(ngModel)]="job" required>
+            <option *ngFor="let job of jobs" [value]="job.value">{{ job.label }}</option>
+          </select>
+        </div>
+
+        <button class="proceed" type="submit" [disabled]="loading || f.invalid">
+          {{ loading ? 'Creating…' : 'Proceed' }}
+        </button>
+
+        <div class="status">
+          <div *ngIf="response" class="success">Created: ID {{ response.id }} at {{ response.createdAt }}</div>
+          <div *ngIf="error" class="error">{{ error }}</div>
+        </div>
+      </form>
+
+      <div class="icons" aria-hidden="true">
+        <div class="icon">
+          <img class="icon-img" src="assets/transfer.png" alt="Transfers" loading="lazy" />
+          <div class="icon-label">Transfers</div>
+        </div>
+        <div class="icon">
+          <img class="icon-img" src="assets/airtime-top-up.png" alt="Airtime Top-up" loading="lazy" />
+          <div class="icon-label">Airtime Top-up</div>
+        </div>
+        <div class="icon">
+          <img class="icon-img" src="assets/qr-scanner.png" alt="QR Scanner" loading="lazy" />
+          <div class="icon-label">QR Scanner</div>
+        </div>
+        <div class="icon">
+          <img class="icon-img" src="assets/locator.png" alt="Locator" loading="lazy" />
+          <div class="icon-label">Locator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
